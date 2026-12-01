@@ -84,15 +84,15 @@ const scenes = [
 ];
 let viewer = null, gatedInit = false;
 // campo de visión máximo para que la foto llene el visor sin bordes
-function fitHfov() { const r = $("#pano").getBoundingClientRect(); const v = 2 * Math.atan(Math.tan(W.vaov / 2 * Math.PI / 180) * r.width / Math.max(r.height, 1)) * 180 / Math.PI; return Math.max(30, Math.min(W.haov - 6, v - 3)); }
+function fitHfov() { const r = $("#pano").getBoundingClientRect(); const v = 2 * Math.atan(Math.tan(W.vaov / 2 * Math.PI / 180) * r.width / Math.max(r.height, 1)) * 180 / Math.PI; return Math.max(30, Math.min(W.haov - 16, v - 10)); }
 function buildTour() {
   const cfg = { default: { firstScene: scenes[0][0], sceneFadeDuration: 900, autoLoad: true, showControls: true, compass: false, hfov: fitHfov(), minHfov: 30, maxHfov: fitHfov() }, scenes: {} };
   scenes.forEach(([id, img, title], i) => {
     const next = scenes[(i + 1) % scenes.length], prev = scenes[(i - 1 + scenes.length) % scenes.length];
     const hs = (sc, yaw, cls) => ({ pitch: -12, yaw, type: "scene", sceneId: sc[0], cssClass: `hs-nav ${cls}`,
       createTooltipFunc: (div, t) => { const s = document.createElement("span"); s.textContent = t; div.appendChild(s); }, createTooltipArgs: `Ir a: ${sc[2]}` });
-    cfg.scenes[id] = { title, type: "equirectangular", panorama: `img/${img}.jpg`, haov: W.haov, vaov: W.vaov, vOffset: 0, avoidShowingBackground: true, yaw: 0, pitch: 0,
-      hotSpots: [hs(next, 22, "next"), hs(prev, -22, "back")] };
+    cfg.scenes[id] = { title, type: "equirectangular", panorama: `img/${img}.jpg`, haov: W.haov, vaov: W.vaov, vOffset: 0, avoidShowingBackground: false, minYaw: -W.haov / 2, maxYaw: W.haov / 2, minPitch: -W.vaov / 2, maxPitch: W.vaov / 2, yaw: 0, pitch: 0,
+      hotSpots: [hs(next, 12, "next"), hs(prev, -12, "back")] };
   });
   viewer = pannellum.viewer("pano", cfg);
   addEventListener("resize", () => { const m = fitHfov(); viewer.setHfovBounds([30, m]); if (viewer.getHfov() > m || !viewer.getHfov()) viewer.setHfov(m, false); });
