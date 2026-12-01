@@ -3,7 +3,7 @@
    ========================================================= */
 window.SITE = {
   // Contacto
-  whatsapp: "5939541929",            // ⚠️ REVISAR: formato 593 + 9 dígitos (ej. 593987654321)
+  whatsapp: "593959599933",          // +593 95 959 9933
   whatsappMsg: "Hola Rotsy, vi la página del terreno en Puembo (Abdón Moya) y quiero más información.",
   instagram: "rotsy.realestate",
 
