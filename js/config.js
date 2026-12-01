@@ -24,7 +24,7 @@ window.SITE = {
   ],
 
   // Formulario: URL del Google Apps Script (ver README). Vacío = solo se guarda en el navegador + WhatsApp
-  leadEndpoint: "",
+  leadEndpoint: "https://script.google.com/macros/s/AKfycbxGh3J07dX6_rfhAVF-K3IEunFsCKpcAUjTJ-isIFIRXY_56MvB37RwLv-QRRaQS6h8/exec",
 
   // MAPOG (opcional): si creas un mapa en mapog.com, pega aquí su enlace para incrustarlo
   mapogEmbed: ""
