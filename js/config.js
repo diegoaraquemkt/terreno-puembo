@@ -9,7 +9,7 @@ window.SITE = {
 
   // Datos del terreno
   area: "4.330 m²",
-  price: "USD 692.800",                          // ej. "USD 350.000" — vacío muestra "Consultar"
+  price: "USD 692.850",                          // ej. "USD 350.000" — vacío muestra "Consultar"
   address: "Calle Abdón Moya, Mangahuantag, Puembo — Quito",
   lat: -0.172685,
   lng: -78.367074,

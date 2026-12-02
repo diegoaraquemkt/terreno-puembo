@@ -17,6 +17,22 @@
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
 <link rel="stylesheet" href="css/styles.css?v=9">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1693864892174100');
+fbq('track','PageView');
+// Cuenta cada clic a WhatsApp como "Contacto"
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href*="wa.me"]'); if(a) fbq('track','Contact');
+});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1693864892174100&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -328,9 +344,9 @@
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" hidden><button class="modal-x" data-lb-close aria-label="Cerrar">×</button><button class="lb-nav prev" data-lb="-1" aria-label="Anterior"><i class="fi fi-rr-angle-left"></i></button><img alt=""><button class="lb-nav next" data-lb="1" aria-label="Siguiente"><i class="fi fi-rr-angle-right"></i></button></div>
 
-<script src="js/config.js?v=9"></script>
+<script src="js/config.js?v=10"></script>
 <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>

@@ -58,6 +58,7 @@ form.addEventListener("submit", async e => {
   }
   const msg = `Hola Rotsy, me registré en la página del terreno en Puembo.\n• Nombre: ${d.nombre}\n• WhatsApp: ${d.telefono}\n• Uso: ${d.uso}\n• Pago: ${d.pago}\n• Plazo: ${d.plazo}${d.presupuesto ? `\n• Presupuesto: ${d.presupuesto}` : ""}\nQuiero agendar una visita.`;
   $("#waLead").href = waUrl(msg);
+  if (window.fbq) fbq("track", "Lead");
   form.hidden = true; $("#thanks").hidden = false;
   setUnlocked();
 });
