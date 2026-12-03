@@ -299,3 +299,9 @@ label.check input{margin-top:.15rem;accent-color:var(--yellow);width:18px;height
 @media (max-width:700px){.brand{font-size:0}.brand span{font-size:.7rem}.tour-label{top:auto;bottom:.8rem;font-size:.75rem}}
 
 .contact-num{margin-top:1.6rem;font-size:1.4rem;font-weight:900;display:flex;justify-content:center;align-items:center;gap:.6rem}.contact-num i{color:var(--yellow)}
+
+/* Página bloqueada hasta el registro */
+body:not(.unlocked){overflow:hidden}
+body:not(.unlocked) .modal{background:rgba(20,20,20,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body:not(.unlocked) .modal-x,body:not(.unlocked) .wa-float{display:none}
+.modal-intro{color:var(--muted);margin:-.8rem 0 1.4rem;font-size:.95rem}

@@ -19,9 +19,12 @@ let afterUnlock = null;
 const unlocked = () => !!localStorage.getItem(KEY);
 const setUnlocked = () => { document.body.classList.add("unlocked"); initGated(); };
 if (unlocked()) document.body.classList.add("unlocked");
+// Toda la página queda bloqueada hasta que la persona se registre
+modal.hidden = unlocked();
+if (!unlocked()) setTimeout(() => form.nombre.focus(), 300);
 
 function openForm(cb) { afterUnlock = cb || null; modal.hidden = false; setTimeout(() => form.nombre.focus(), 50); }
-function closeForm() { modal.hidden = true; if (afterUnlock && unlocked()) { const f = afterUnlock; afterUnlock = null; f(); } }
+function closeForm() { if (!unlocked()) return; modal.hidden = true; if (afterUnlock && unlocked()) { const f = afterUnlock; afterUnlock = null; f(); } }
 $$("[data-open-form]").forEach(b => b.addEventListener("click", () => openForm()));
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-close]")) closeForm(); });
 addEventListener("keydown", e => { if (e.key === "Escape") { if (!modal.hidden) closeForm(); if (!lb.hidden) closeLb(); } });
