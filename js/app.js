@@ -41,8 +41,14 @@ function score(d) {
   if (d.pago === "Contado" || d.pago === "Crédito hipotecario aprobado") s += 2;
   if (d.plazo === "Inmediato") s += 2; else if (d.plazo === "En 1 a 3 meses") s += 1;
   if (d.uso && d.uso !== "Otro") s += 1;
-  return s >= 4 ? "Caliente" : s >= 2 ? "Tibio" : "Frío";
+  let r = s >= 4 ? "Caliente" : s >= 2 ? "Tibio" : "Frío";
+  // El presupuesto pone un tope: si está muy por debajo del precio, no puede ser "Caliente"
+  if (d.presupuesto === "Menos de USD 200.000" || d.presupuesto === "USD 200.000 – 350.000") r = "Frío";
+  else if (d.presupuesto === "USD 350.000 – 500.000" && r === "Caliente") r = "Tibio";
+  return r;
 }
+
+let sending = false;
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -52,7 +58,9 @@ form.addEventListener("submit", async e => {
     el.classList.toggle("invalid", bad); if (bad) ok = false;
   });
   $("#formErr").hidden = ok;
-  if (!ok) return;
+  if (!ok || sending) return;
+  sending = true;
+  const btn = $('button[type="submit"]', form); btn.disabled = true; btn.textContent = "Enviando…";
   const d = Object.fromEntries(new FormData(form));
   d.calificacion = score(d); d.fecha = new Date().toISOString(); d.origen = location.href;
   localStorage.setItem(KEY, JSON.stringify(d));
